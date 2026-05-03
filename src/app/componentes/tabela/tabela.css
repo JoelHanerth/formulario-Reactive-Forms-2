@@ -1,0 +1,256 @@
+.tabela-container {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+.tabela-container h2 {
+  margin: 0 0 25px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.vazio-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.tabela thead {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.tabela th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tabela tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease;
+}
+
+.tabela tbody tr.row-normal:hover {
+  background-color: #f9fafb;
+}
+
+.tabela td {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.col-nome {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.col-telefone {
+  font-family: 'Courier New', monospace;
+  color: #555;
+}
+
+.col-email {
+  color: #3b82f6;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.acoes-edicao {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.btn-editar {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.btn-editar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.btn-editar:active {
+  transform: translateY(0);
+}
+
+.btn-excluir {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.btn-excluir:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.btn-excluir:active {
+  transform: translateY(0);
+}
+
+.btn-salvar {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.btn-salvar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-salvar:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-salvar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(107, 114, 128, 0.2);
+}
+
+.btn-cancelar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(107, 114, 128, 0.3);
+}
+
+.btn-cancelar:active {
+  transform: translateY(0);
+}
+
+.input-edicao {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.input-edicao:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background-color: #eff6ff;
+}
+
+.input-edicao.is-invalid {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.input-edicao.is-invalid:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.invalid-feedback-table {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 4px;
+  display: block;
+}
+
+.row-edicao {
+  background-color: #eff6ff;
+}
+
+.row-edicao td {
+  padding: 12px 16px;
+}
+
+@media (max-width: 768px) {
+  .tabela-container {
+    padding: 16px;
+  }
+
+  .tabela {
+    font-size: 0.85rem;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 10px 8px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    min-height: 28px;
+  }
+
+  .acoes,
+  .acoes-edicao {
+    gap: 4px;
+  }
+
+  .input-edicao {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tabela-wrapper {
+    overflow-x: auto;
+  }
+
+  .tabela {
+    min-width: 500px;
+  }
+}

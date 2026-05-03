@@ -1,0 +1,83 @@
+<div class="formulario-container">
+  <h2>Novo Contato</h2>
+  
+  <form [formGroup]="form" (ngSubmit)="inserir()" class="formulario-form">
+    <div class="form-group">
+      <label for="nome">Nome *</label>
+      <input
+        type="text"
+        id="nome"
+        formControlName="nome"
+        placeholder="Digite o nome completo"
+        class="form-control"
+        (blur)="nome?.markAsTouched()"
+        [class.is-invalid]="(submitted() || nome?.touched) && nome?.invalid"
+      />
+      @if ((submitted() || nome?.touched) && nome?.invalid) {
+        <div class="invalid-feedback">
+          @if (nome?.errors?.['required']) {
+            <span>Nome é obrigatório</span>
+          }
+          @if (nome?.errors?.['minlength']) {
+            <span>Nome deve ter pelo menos 3 caracteres</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="telefone">Telefone *</label>
+      <input
+        type="tel"
+        id="telefone"
+        formControlName="telefone"
+        placeholder="(00) 00000-0000"
+        class="form-control"
+        (input)="formatarTelefone($event)"
+        (blur)="telefone?.markAsTouched()"
+        [class.is-invalid]="(submitted() || telefone?.touched) && telefone?.invalid"
+      />
+      @if ((submitted() || telefone?.touched) && telefone?.invalid) {
+        <div class="invalid-feedback">
+          @if (telefone?.errors?.['required']) {
+            <span>Telefone é obrigatório</span>
+          }
+          @if (telefone?.errors?.['pattern']) {
+            <span>Formato: (00) 00000-0000</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">E-mail *</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="exemplo@email.com"
+        class="form-control"
+        (blur)="email?.markAsTouched()"
+        [class.is-invalid]="(submitted() || email?.touched) && email?.invalid"
+      />
+      @if ((submitted() || email?.touched) && email?.invalid) {
+        <div class="invalid-feedback">
+          @if (email?.errors?.['required']) {
+            <span>E-mail é obrigatório</span>
+          }
+          @if (email?.errors?.['email']) {
+            <span>E-mail inválido</span>
+          }
+        </div>
+      }
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-inserir"
+      [disabled]="false"
+    >
+      Inserir
+    </button>
+  </form>
+</div>

@@ -1,0 +1,137 @@
+<div class="tabela-container">
+  <h2>Agenda de Contatos</h2>
+
+  @if (contatos().length === 0) {
+    <div class="vazio-message">
+      <p>Nenhum contato adicionado ainda. Preencha o formulário acima para adicionar contatos.</p>
+    </div>
+  } @else {
+    <div class="tabela-wrapper">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (contato of contatos(); track contato.id) {
+            @let edicao = estaEmEdicao(contato.id);
+            @if (edicao) {
+              <!-- Linha em modo de edição -->
+              <tr class="row-edicao" [formGroup]="edicao.form">
+                <td>
+                  <input
+                    type="text"
+                    formControlName="nome"
+                    class="input-edicao"
+                    (blur)="edicao.form.get('nome')?.markAsTouched()"
+                    [class.is-invalid]="edicao.form.get('nome')?.invalid && edicao.form.get('nome')?.touched"
+                  />
+                  @if (edicao.form.get('nome')?.invalid && edicao.form.get('nome')?.touched) {
+                    <div class="invalid-feedback-table">
+                      @if (edicao.form.get('nome')?.errors?.['required']) {
+                        <span>Nome é obrigatório</span>
+                      }
+                      @if (edicao.form.get('nome')?.errors?.['minlength']) {
+                        <span>Nome deve ter pelo menos 3 caracteres</span>
+                      }
+                    </div>
+                  }
+                </td>
+                <td>
+                  <input
+                    type="tel"
+                    formControlName="telefone"
+                    placeholder="(00) 00000-0000"
+                    class="input-edicao"
+                    (input)="formatarTelefone($event)"
+                    (blur)="edicao.form.get('telefone')?.markAsTouched()"
+                    [class.is-invalid]="edicao.form.get('telefone')?.invalid && edicao.form.get('telefone')?.touched"
+                  />
+                  @if (edicao.form.get('telefone')?.invalid && edicao.form.get('telefone')?.touched) {
+                    <div class="invalid-feedback-table">
+                      @if (edicao.form.get('telefone')?.errors?.['required']) {
+                        <span>Telefone é obrigatório</span>
+                      }
+                      @if (edicao.form.get('telefone')?.errors?.['pattern']) {
+                        <span>Formato: (00) 00000-0000</span>
+                      }
+                    </div>
+                  }
+                </td>
+                <td>
+                  <input
+                    type="email"
+                    formControlName="email"
+                    class="input-edicao"
+                    (blur)="edicao.form.get('email')?.markAsTouched()"
+                    [class.is-invalid]="edicao.form.get('email')?.invalid && edicao.form.get('email')?.touched"
+                  />
+                  @if (edicao.form.get('email')?.invalid && edicao.form.get('email')?.touched) {
+                    <div class="invalid-feedback-table">
+                      @if (edicao.form.get('email')?.errors?.['required']) {
+                        <span>E-mail é obrigatório</span>
+                      }
+                      @if (edicao.form.get('email')?.errors?.['email']) {
+                        <span>E-mail inválido</span>
+                      }
+                    </div>
+                  }
+                </td>
+                <td>
+                  <div class="acoes-edicao">
+                    <button
+                      type="button"
+                      (click)="salvarEdicao()"
+                      class="btn btn-salvar"
+                      [disabled]="!edicao.form.valid"
+                    >
+                      Salvar
+                    </button>
+                    <button
+                      type="button"
+                      (click)="cancelarEdicao()"
+                      class="btn btn-cancelar"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @else {
+              <!-- Linha normal -->
+              <tr class="row-normal">
+                <td class="col-nome">{{ contato.nome }}</td>
+                <td class="col-telefone">{{ contato.telefone }}</td>
+                <td class="col-email">{{ contato.email }}</td>
+                <td>
+                  <div class="acoes">
+                    <button
+                      type="button"
+                      (click)="iniciarEdicao(contato)"
+                      class="btn btn-editar"
+                      title="Editar contato"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      (click)="excluir(contato.id)"
+                      class="btn btn-excluir"
+                      title="Excluir contato"
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
